@@ -39,29 +39,28 @@
 
     <main class="content-page">
       <p class="eyebrow">تواصل معنا</p>
-      <h1>راسل فريق مسار السيارات</h1>
+      <h1>أرسل ملاحظة أو تصحيحًا</h1>
       <p>
-        نستقبل الاقتراحات وتصحيح المعلومات وأفكار المقالات الجديدة. عند نشر
-        الموقع، اربط هذا النموذج بخدمة استقبال رسائل أو بريد رسمي باسم الموقع.
+        نستقبل تصحيح المعلومات، والملاحظات على الروابط، واقتراحات الأدلة الجديدة.
+        اذكر رابط الصفحة والفقرة المقصودة، وأرفق مصدرًا إذا كانت الملاحظة تتعلق
+        بمعلومة فنية أو نظامية.
       </p>
-
-      <form class="contact-form">
-        <div class="field-grid">
-          <label>
-            الاسم
-            <input type="text" name="name" placeholder="اكتب اسمك" />
-          </label>
-          <label>
-            البريد الإلكتروني
-            <input type="email" name="email" placeholder="name@example.com" />
-          </label>
-        </div>
-        <label>
-          الرسالة
-          <textarea name="message" placeholder="اكتب رسالتك هنا"></textarea>
-        </label>
-        <button type="submit">إرسال</button>
-      </form>
+      <section class="contact-options" aria-labelledby="contact-method">
+        <h2 id="contact-method">قناة التواصل المتاحة</h2>
+        <p>
+          افتح تذكرة عامة في مستودع الموقع على GitHub. ستظهر الرسالة علنًا، لذلك
+          لا تكتب رقم جوال أو بريدًا شخصيًا أو بيانات مركبة حساسة.
+        </p>
+        <p>
+          <a class="primary-link" href="https://github.com/carpathguide/carpathguide.github.io/issues/new" rel="noopener">
+            فتح ملاحظة جديدة على GitHub
+          </a>
+        </p>
+      </section>
+      <div class="note-box">
+        الموقع يقدم معلومات عامة ولا يشخّص الأعطال عن بعد. في الحالات العاجلة
+        أو المتعلقة بالسلامة تواصل مع جهة مختصة أو خدمة المساعدة على الطريق.
+      </div>
     </main>
 
     <footer class="site-footer">
