@@ -31,6 +31,23 @@ const articles = [
       <h2>1. حدد احتياجك وميزانيتك الكاملة</h2>
       <p>اكتب استخدامك المعتاد: مشاوير مدينة، سفر، عائلة، طرق غير ممهدة، أو تنقل يومي طويل. بعد ذلك حدد سقفًا للشراء واترك مبلغًا للمصاريف الأولى مثل نقل الملكية، التأمين، الصيانة الوقائية، الإطارات أو البطارية إذا كانت قريبة من نهاية عمرها. شراء سيارة بكل السيولة المتاحة يتركك بلا هامش لمعالجة أي ملاحظة تظهر بعد الاستلام.</p>
       <div class="table-wrap"><table class="guide-table"><thead><tr><th>البند</th><th>ماذا تتحقق منه؟</th><th>لماذا يهم؟</th></tr></thead><tbody><tr><td>السعر</td><td>مقارنة نفس الموديل والفئة والعداد</td><td>لمعرفة السعر الواقعي</td></tr><tr><td>السجل</td><td>الصيانة والحوادث وعدد الملاك</td><td>لفهم طريقة الاستخدام السابقة</td></tr><tr><td>المصاريف القريبة</td><td>إطارات، بطارية، سوائل، فرامل</td><td>لمنع مفاجأة بعد الشراء</td></tr><tr><td>توفر القطع</td><td>أسعار القطع ومراكز الصيانة</td><td>لتقدير تكلفة الملكية</td></tr></tbody></table></div>
+      <section class="calculator" data-car-budget-calculator aria-labelledby="car-budget-title">
+        <div class="calculator-heading">
+          <p class="eyebrow">أداة عملية</p>
+          <h2 id="car-budget-title">احسب تكلفة الشراء الحقيقية</h2>
+          <p>اجمع السعر مع المصاريف التي تُدفع في البداية حتى لا تتجاوز ميزانيتك بسبب رقم الإعلان وحده.</p>
+        </div>
+        <form>
+          <div class="calculator-grid">
+            <label>سعر السيارة (ر.س)<input name="car-price" type="number" min="0" step="100" value="60000" required /></label>
+            <label>نقل وفحص ورسوم (ر.س)<input name="fees" type="number" min="0" step="50" value="800" required /></label>
+            <label>التأمين للسنة الأولى (ر.س)<input name="insurance" type="number" min="0" step="50" value="2200" required /></label>
+            <label>صيانة وإصلاحات أولية (ر.س)<input name="initial-work" type="number" min="0" step="100" value="4000" required /></label>
+          </div>
+          <button type="submit">احسب الإجمالي</button>
+        </form>
+        <output class="calculator-result" aria-live="polite">أدخل أرقامك ثم اضغط «احسب الإجمالي».</output>
+      </section>
 
       <h2>2. افحص الأوراق والهوية أولًا</h2>
       <p>طابق رقم الهيكل الموجود في السيارة مع بياناتها، وتأكد من هوية المالك وصفته في البيع. راجع بيانات الفحص الدوري والتأمين وأي معلومات متاحة عن الحوادث أو الإصلاحات. إذا اختلفت رواية البائع عن المستندات، توقف حتى يتضح السبب. لا تحول عربونًا كبيرًا لمجرد حجز السيارة، ولا تعتمد على صورة مستند غير واضحة.</p>
@@ -101,6 +118,23 @@ const articles = [
       <h2>احسب الاستهلاك بطريقة قابلة للمقارنة</h2>
       <ol class="numbered-steps"><li>عبئ الخزان حتى أول فصل تلقائي للمضخة.</li><li>صفّر عداد الرحلة وسجل الكيلومترات.</li><li>في التعبئة التالية، سجل اللترات والمسافة.</li><li>اقسم المسافة على اللترات لتحصل على كم/لتر.</li><li>كرر العملية ثلاث مرات وخذ المتوسط.</li></ol>
       <div class="note-box">مثال: قطعت 540 كم واستهلكت 45 لترًا؛ المتوسط 12 كم/لتر. قارن بسيارتك نفسها وفي مسارات متشابهة، لا بسيارة مختلفة.</div>
+      <section class="calculator" data-fuel-calculator aria-labelledby="fuel-calculator-title">
+        <div class="calculator-heading">
+          <p class="eyebrow">حاسبة صرفية الوقود</p>
+          <h2 id="fuel-calculator-title">حوّل تعبئتك إلى أرقام واضحة</h2>
+          <p>أدخل المسافة واللترات وسعر اللتر. النتيجة تعرض كم/لتر، ولتر/100 كم، وتكلفة الكيلومتر والقيادة الشهرية.</p>
+        </div>
+        <form>
+          <div class="calculator-grid">
+            <label>المسافة منذ التعبئة (كم)<input name="distance" type="number" min="1" step="0.1" value="540" required /></label>
+            <label>كمية التعبئة التالية (لتر)<input name="liters" type="number" min="0.1" step="0.01" value="45" required /></label>
+            <label>سعر اللتر (ر.س)<input name="fuel-price" type="number" min="0" step="0.01" value="2.18" required /></label>
+            <label>مسافتك الشهرية (كم)<input name="monthly-distance" type="number" min="0" step="10" value="2000" required /></label>
+          </div>
+          <button type="submit">احسب الصرفية</button>
+        </form>
+        <output class="calculator-result" aria-live="polite">أدخل أرقام تعبئتك ثم اضغط «احسب الصرفية».</output>
+      </section>
       <h2>العوامل الأكثر تأثيرًا</h2>
       <div class="table-wrap"><table class="guide-table"><thead><tr><th>العامل</th><th>التصرف العملي</th><th>النتيجة المتوقعة</th></tr></thead><tbody><tr><td>ضغط الإطارات</td><td>افحصها باردة وفق ملصق السيارة</td><td>مقاومة دوران أقل وتآكل أفضل</td></tr><tr><td>التسارع والفرملة</td><td>حافظ على مسافة وانطلق بسلاسة</td><td>تقليل هدر الطاقة</td></tr><tr><td>السرعة العالية</td><td>استخدم سرعة ثابتة ومعقولة</td><td>تقليل مقاومة الهواء</td></tr><tr><td>الحمولة</td><td>أخرج الأغراض غير اللازمة</td><td>تقليل الوزن المستمر</td></tr><tr><td>الصيانة</td><td>عالج اللمبات والفلاتر حسب الدليل</td><td>إعادة المحرك لحالته الصحيحة</td></tr></tbody></table></div>
       <h2>المكيف والزحام</h2>
@@ -362,9 +396,15 @@ const articles = [
 const bySlug = new Map(articles.map((article) => [article.slug, article]));
 
 const sourceMap = {
-  "buying-used-car": [["نصائح شراء سيارة مستعملة", "https://consumer.ftc.gov/features/feature-0040-used-cars", "لجنة التجارة الفيدرالية الأمريكية"]],
+  "buying-used-car": [
+    ["نصائح شراء سيارة مستعملة", "https://consumer.ftc.gov/features/feature-0040-used-cars", "لجنة التجارة الفيدرالية الأمريكية"],
+    ["التحقق من الاستدعاءات برقم الهيكل", "https://www.nhtsa.gov/recalls", "الإدارة الوطنية الأمريكية لسلامة الطرق"]
+  ],
   "maintenance-schedule": [["أساسيات سلامة المركبة والصيانة", "https://www.nhtsa.gov/vehicle-safety", "الإدارة الوطنية الأمريكية لسلامة الطرق"]],
-  "fuel-economy": [["نصائح القيادة الموفرة للوقود", "https://www.fueleconomy.gov/feg/driveHabits.jsp", "وزارة الطاقة الأمريكية"]],
+  "fuel-economy": [
+    ["نصائح القيادة الموفرة للوقود", "https://www.fueleconomy.gov/feg/driveHabits.jsp", "وزارة الطاقة الأمريكية"],
+    ["القيادة والصيانة الموفرة للوقود", "https://www.epa.gov/transportation-air-pollution-and-climate-change/what-you-can-do-reduce-pollution-vehicles-and", "وكالة حماية البيئة الأمريكية"]
+  ],
   "hybrid-electric": [["أساسيات المركبات الكهربائية", "https://afdc.energy.gov/vehicles/electric-basics", "مركز بيانات الوقود البديل الأمريكي"]],
   "car-insurance": [["الوثيقة الموحدة للتأمين الإلزامي على المركبات", "https://www.ia.gov.sa/Regulations/%D8%A7%D9%84%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF%D8%A9%20%D9%84%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA.pdf", "هيئة التأمين السعودية"]],
   "tires-guide": [["سلامة الإطارات وصيانتها", "https://www.nhtsa.gov/vehicle-safety/tires", "الإدارة الوطنية الأمريكية لسلامة الطرق"]],
@@ -406,7 +446,7 @@ function articlePage(article) {
     datePublished: "2026-05-25",
     dateModified: "2026-07-07",
     inLanguage: "ar",
-    author: { "@type": "Organization", name: "فريق مسار السيارات" },
+    author: { "@type": "Person", name: "محمد", url: "https://carpathguide.github.io/about.html" },
     publisher: { "@type": "Organization", name: "مسار السيارات", url: "https://carpathguide.github.io/" },
     mainEntityOfPage: `https://carpathguide.github.io/articles/${article.slug}.html`
   });
@@ -430,11 +470,12 @@ ${adsense}
       <article class="article-body">
         <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="../index.html">الرئيسية</a><span>›</span><a href="../categories.html">الأدلة</a><span>›</span><span>${article.category}</span></nav>
         <p class="article-meta">نُشر في <time datetime="2026-05-25">25 مايو 2026</time> · حُدث في <time datetime="2026-07-07">7 يوليو 2026</time> · ${article.reading}</p>
+        <p class="article-byline">إعداد: <a href="../about.html" rel="author">محمد، محرر مسار السيارات</a></p>
         <aside class="key-points"><h2>الخلاصة قبل أن تبدأ</h2><ul>${article.takeaway.map((point) => `<li>${point}</li>`).join("")}</ul></aside>
         ${article.content}
         <section class="faq-list"><h2>أسئلة شائعة</h2>${faq}</section>
         ${sources ? `<section class="article-sources"><h2>مصادر ومراجع</h2><p>استُخدمت هذه المراجع للتحقق من المبادئ العامة، وتبقى مواصفات دليل مالك سيارتك هي المرجع الأول.</p><ul>${sources}</ul></section>` : ""}
-        <aside class="editor-note"><strong>كيف أُعد هذا الدليل؟</strong><p>راجع فريق مسار السيارات هذا المحتوى ليكون دليلًا عامًا قابلًا للتطبيق، مع فصل النصيحة العملية عن التشخيص الفني. مواصفات سيارتك ودليل المالك وتقييم المختص هي المرجع عند اختلاف التفاصيل.</p><a href="../editorial-policy.html">اقرأ سياستنا التحريرية</a></aside>
+        <aside class="editor-note"><strong>كيف أُعد هذا الدليل؟</strong><p>جمع محمد المعلومات من المراجع المرتبطة في هذه الصفحة، واستُخدمت أدوات رقمية للمساعدة في تنظيم المسودة. المحتوى دليل عام لاتخاذ خطوة أكثر وعيًا، ولا يستبدل دليل المالك أو فحص فني مؤهل.</p><a href="../editorial-policy.html">اقرأ منهجية الإعداد والمراجعة</a></aside>
         <section class="related-guides"><h2>أدلة مرتبطة</h2><div>${related}</div></section>
       </article>
     </main>
@@ -455,6 +496,7 @@ const home = `<!doctype html>
     <meta name="description" content="أدلة عربية مفصلة تساعدك على فحص السيارة المستعملة، تنظيم الصيانة، تقليل استهلاك الوقود وفهم التأمين والأعطال." />
     <link rel="canonical" href="https://carpathguide.github.io/" />
 ${adsense}
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"مسار السيارات","url":"https://carpathguide.github.io/","inLanguage":"ar","publisher":{"@type":"Organization","name":"مسار السيارات","url":"https://carpathguide.github.io/"}}</script>
     <link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script>
   </head>
   <body>
@@ -478,13 +520,13 @@ const categoryGroups = [
   ["التقنية والتشخيص", ["hybrid-electric", "dashboard-warning-lights"]]
 ];
 
-const categories = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>تصنيفات أدلة السيارات | مسار السيارات</title><meta name="description" content="تصفح أدلة مسار السيارات المفصلة حسب الشراء والصيانة والتكلفة والتقنيات الحديثة." /><link rel="canonical" href="https://carpathguide.github.io/categories.html" />${adsense}<link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main><section class="page-hero"><img src="assets/test-drive-steering.jpg" alt="سائق يختبر سيارة على الطريق" /><div class="hero-shade"></div><div class="page-title"><p class="eyebrow">تصفح حسب الاهتمام</p><h1>تصنيفات الأدلة</h1><p>اختر الموضوع الأقرب لقرارك أو المشكلة التي تواجهها.</p></div></section><section class="content-page category-index">${categoryGroups.map(([name, slugs]) => `<div class="category-block"><h2>${name}</h2><ul>${slugs.map((slug) => `<li><a href="articles/${slug}.html">${bySlug.get(slug).title}</a><p>${bySlug.get(slug).description}</p></li>`).join("")}</ul></div>`).join("")}</section></main>${footer()}</body></html>`;
+const categories = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>تصنيفات أدلة السيارات | مسار السيارات</title><meta name="description" content="تصفح أدلة مسار السيارات المفصلة حسب الشراء والصيانة والتكلفة والتقنيات الحديثة." /><link rel="canonical" href="https://carpathguide.github.io/categories.html" /><link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main><section class="page-hero"><img src="assets/test-drive-steering.jpg" alt="سائق يختبر سيارة على الطريق" /><div class="hero-shade"></div><div class="page-title"><p class="eyebrow">تصفح حسب الاهتمام</p><h1>تصنيفات الأدلة</h1><p>اختر الموضوع الأقرب لقرارك أو المشكلة التي تواجهها.</p></div></section><section class="content-page category-index">${categoryGroups.map(([name, slugs]) => `<div class="category-block"><h2>${name}</h2><ul>${slugs.map((slug) => `<li><a href="articles/${slug}.html">${bySlug.get(slug).title}</a><p>${bySlug.get(slug).description}</p></li>`).join("")}</ul></div>`).join("")}</section></main>${footer()}</body></html>`;
 
-const siteMapPage = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>خريطة الموقع | مسار السيارات</title><meta name="description" content="روابط الصفحات الأساسية والأدلة المنشورة في مسار السيارات." /><link rel="canonical" href="https://carpathguide.github.io/site-map.html" />${adsense}<link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main class="content-page site-map-page"><p class="eyebrow">كل الصفحات المنشورة</p><h1>خريطة الموقع</h1><p>الروابط التالية تشمل الصفحات والأدلة المكتملة المتاحة للفهرسة.</p><h2>الصفحات الأساسية</h2><ul><li><a href="index.html">الرئيسية</a></li><li><a href="categories.html">التصنيفات</a></li><li><a href="about.html">من نحن</a></li><li><a href="editorial-policy.html">سياستنا التحريرية</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="terms.html">الشروط</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul><h2>الأدلة</h2><ul>${articles.map((article) => `<li><a href="articles/${article.slug}.html">${article.title}</a></li>`).join("")}</ul></main>${footer()}</body></html>`;
+const siteMapPage = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>خريطة الموقع | مسار السيارات</title><meta name="description" content="روابط الصفحات الأساسية والأدلة المنشورة في مسار السيارات." /><meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://carpathguide.github.io/site-map.html" /><link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main class="content-page site-map-page"><p class="eyebrow">كل الصفحات المنشورة</p><h1>خريطة الموقع</h1><p>الروابط التالية تشمل الصفحات والأدلة المكتملة المتاحة للفهرسة.</p><h2>الصفحات الأساسية</h2><ul><li><a href="index.html">الرئيسية</a></li><li><a href="categories.html">التصنيفات</a></li><li><a href="about.html">من نحن</a></li><li><a href="editorial-policy.html">سياستنا التحريرية</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="terms.html">الشروط</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul><h2>الأدلة</h2><ul>${articles.map((article) => `<li><a href="articles/${article.slug}.html">${article.title}</a></li>`).join("")}</ul></main>${footer()}</body></html>`;
 
-const about = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>من نحن | مسار السيارات</title><meta name="description" content="تعرف على هدف مسار السيارات وطريقة إعداد أدلته العملية." /><link rel="canonical" href="https://carpathguide.github.io/about.html" />${adsense}<link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main><section class="page-hero"><img src="assets/car-key-handover.jpg" alt="تسليم مفتاح سيارة بعد إتمام الفحص" /><div class="hero-shade"></div><div class="page-title"><p class="eyebrow">من نحن</p><h1>نساعدك تفهم السيارة قبل القرار</h1></div></section><article class="content-page"><p class="lead">مسار السيارات موقع عربي مستقل يبسّط قرارات شراء السيارة وصيانتها وتشغيلها. نخاطب السائق العادي الذي يريد خطوات واضحة وأسئلة صحيحة قبل أن يدفع أو يوافق على إصلاح.</p><h2>ما الذي ننشره؟</h2><p>ننشر أدلة عملية عن فحص السيارات المستعملة، الصيانة الوقائية، الإطارات، التأمين، استهلاك الوقود، لمبات التحذير والتقنيات الحديثة. لا ننشر خبرًا لمجرد زيادة الصفحات؛ نركز على موضوع يمكن للقارئ استخدامه في موقف حقيقي.</p><h2>من يكتب المحتوى؟</h2><p>يعد المحتوى فريق مسار السيارات بصياغة عربية مبسطة، ثم يراجع من حيث وضوح الخطوات والتحذيرات والاتساق. لا ندعي تقديم تشخيص عن بعد أو بديل عن دليل المالك والفني المؤهل.</p><h2>استقلال المحتوى</h2><p>لا نسمح لأي إعلان بتغيير توصيتنا التحريرية. إذا أضفنا مستقبلًا رابطًا تجاريًا أو محتوى برعاية جهة فسنوضحه للقارئ بعبارة صريحة.</p><h2>التواصل والتصحيح</h2><p>إذا وجدت معلومة تحتاج تصحيحًا أو توضيحًا، أرسل عنوان الصفحة والملاحظة من <a href="contact.html">صفحة التواصل</a>. نراجع الملاحظات ونحدّث تاريخ المقال عند إجراء تعديل مهم.</p><p><a class="primary-link" href="editorial-policy.html">اقرأ السياسة التحريرية كاملة</a></p></article></main>${footer()}</body></html>`;
+const about = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>من نحن | مسار السيارات</title><meta name="description" content="تعرف على هدف مسار السيارات وطريقة إعداد أدلته العملية." /><link rel="canonical" href="https://carpathguide.github.io/about.html" /><link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main><section class="page-hero"><img src="assets/car-key-handover.jpg" alt="تسليم مفتاح سيارة بعد إتمام الفحص" /><div class="hero-shade"></div><div class="page-title"><p class="eyebrow">من نحن</p><h1>نساعدك تفهم السيارة قبل القرار</h1></div></section><article class="content-page"><p class="lead">مسار السيارات موقع عربي مستقل يبسّط قرارات شراء السيارة وصيانتها وتشغيلها. نخاطب السائق العادي الذي يريد خطوات واضحة وأسئلة صحيحة قبل أن يدفع أو يوافق على إصلاح.</p><h2>ما الذي ننشره؟</h2><p>ننشر أدلة عملية عن فحص السيارات المستعملة، الصيانة الوقائية، الإطارات، التأمين، استهلاك الوقود، لمبات التحذير والتقنيات الحديثة. لا ننشر خبرًا لمجرد زيادة الصفحات؛ نركز على موضوع يمكن للقارئ استخدامه في موقف حقيقي.</p><h2>من يكتب المحتوى؟</h2><p>يعد المحتوى فريق مسار السيارات بصياغة عربية مبسطة، ثم يراجع من حيث وضوح الخطوات والتحذيرات والاتساق. لا ندعي تقديم تشخيص عن بعد أو بديل عن دليل المالك والفني المؤهل.</p><h2>استقلال المحتوى</h2><p>لا نسمح لأي إعلان بتغيير توصيتنا التحريرية. إذا أضفنا مستقبلًا رابطًا تجاريًا أو محتوى برعاية جهة فسنوضحه للقارئ بعبارة صريحة.</p><h2>التواصل والتصحيح</h2><p>إذا وجدت معلومة تحتاج تصحيحًا أو توضيحًا، أرسل عنوان الصفحة والملاحظة من <a href="contact.html">صفحة التواصل</a>. نراجع الملاحظات ونحدّث تاريخ المقال عند إجراء تعديل مهم.</p><p><a class="primary-link" href="editorial-policy.html">اقرأ السياسة التحريرية كاملة</a></p></article></main>${footer()}</body></html>`;
 
-const editorial = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>السياسة التحريرية | مسار السيارات</title><meta name="description" content="معايير إعداد ومراجعة وتصحيح محتوى مسار السيارات." /><link rel="canonical" href="https://carpathguide.github.io/editorial-policy.html" />${adsense}<link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main class="content-page"><p class="eyebrow">معايير النشر</p><h1>السياسة التحريرية</h1><p class="lead">هدفنا أن يعرف القارئ كيف نختار الموضوع، وكيف نراجع المقال، وما حدود المحتوى المنشور.</p><h2>اختيار الموضوع</h2><p>نختار أسئلة متكررة تؤثر في قرار شراء أو سلامة أو تكلفة تشغيل. نعطي الأولوية للموضوع الذي يمكن شرحه بخطوات ومعايير واضحة، ونتجنب إنشاء صفحات متشابهة لمجرد استهداف كلمات بحث.</p><h2>إعداد الدليل</h2><ol class="numbered-steps"><li>تحديد السؤال الذي يجب أن تجيب عنه الصفحة.</li><li>مراجعة تعليمات التشغيل العامة ودليل المالك كمبدأ مرجعي.</li><li>كتابة خطوات عملية، مع فصل المعلومة عن الرأي.</li><li>إضافة تحذير عندما قد يؤدي التصرف الخاطئ إلى ضرر أو خطر.</li><li>مراجعة الروابط والصور والعنوان والوصف قبل النشر.</li></ol><h2>المصادر وحدود النصيحة</h2><p>نعتمد على مبادئ التشغيل والصيانة العامة ومعلومات الشركات والجهات المختصة عند الحاجة. تختلف مواصفات السيارات، لذلك نكرر الرجوع إلى دليل المالك. المحتوى تثقيفي ولا يشخص عطلًا عن بعد ولا يستبدل فنيًا مؤهلًا أو نصًا نظاميًا أو وثيقة تأمين.</p><h2>التحديث والتصحيح</h2><p>نضع تاريخ النشر والتحديث على الأدلة. عند اكتشاف خطأ مؤثر نصححه ونراجع الأجزاء المرتبطة به. يمكن إرسال التصحيح عبر <a href="contact.html">صفحة التواصل</a> مع رابط المقال وشرح الملاحظة.</p><h2>الإعلانات والاستقلال</h2><p>قد يعرض الموقع إعلانات عبر Google AdSense. الإعلان لا يمثل توصية من مسار السيارات ولا يمنح المعلن تأثيرًا على صياغة الأدلة. أي رعاية مباشرة أو علاقة تجارية مستقبلية ستُذكر بوضوح داخل الصفحة.</p><h2>الصور</h2><p>نستخدم صورًا مرخصة أو أصولًا نملك حق استخدامها، ونختار صورة مرتبطة بالموضوع. الصورة للتوضيح ولا تثبت حالة فنية بعينها.</p><div class="editor-note"><strong>آخر مراجعة لهذه السياسة</strong><p>18 يونيو 2026</p></div></main>${footer()}</body></html>`;
+const editorial = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>السياسة التحريرية | مسار السيارات</title><meta name="description" content="معايير إعداد ومراجعة وتصحيح محتوى مسار السيارات." /><link rel="canonical" href="https://carpathguide.github.io/editorial-policy.html" /><link rel="stylesheet" href="styles.css" /><script src="script.js" defer></script></head><body>${nav()}<main class="content-page"><p class="eyebrow">معايير النشر</p><h1>السياسة التحريرية</h1><p class="lead">هدفنا أن يعرف القارئ كيف نختار الموضوع، وكيف نراجع المقال، وما حدود المحتوى المنشور.</p><h2>اختيار الموضوع</h2><p>نختار أسئلة متكررة تؤثر في قرار شراء أو سلامة أو تكلفة تشغيل. نعطي الأولوية للموضوع الذي يمكن شرحه بخطوات ومعايير واضحة، ونتجنب إنشاء صفحات متشابهة لمجرد استهداف كلمات بحث.</p><h2>إعداد الدليل</h2><ol class="numbered-steps"><li>تحديد السؤال الذي يجب أن تجيب عنه الصفحة.</li><li>مراجعة تعليمات التشغيل العامة ودليل المالك كمبدأ مرجعي.</li><li>كتابة خطوات عملية، مع فصل المعلومة عن الرأي.</li><li>إضافة تحذير عندما قد يؤدي التصرف الخاطئ إلى ضرر أو خطر.</li><li>مراجعة الروابط والصور والعنوان والوصف قبل النشر.</li></ol><h2>المصادر وحدود النصيحة</h2><p>نعتمد على مبادئ التشغيل والصيانة العامة ومعلومات الشركات والجهات المختصة عند الحاجة. تختلف مواصفات السيارات، لذلك نكرر الرجوع إلى دليل المالك. المحتوى تثقيفي ولا يشخص عطلًا عن بعد ولا يستبدل فنيًا مؤهلًا أو نصًا نظاميًا أو وثيقة تأمين.</p><h2>التحديث والتصحيح</h2><p>نضع تاريخ النشر والتحديث على الأدلة. عند اكتشاف خطأ مؤثر نصححه ونراجع الأجزاء المرتبطة به. يمكن إرسال التصحيح عبر <a href="contact.html">صفحة التواصل</a> مع رابط المقال وشرح الملاحظة.</p><h2>الإعلانات والاستقلال</h2><p>قد يعرض الموقع إعلانات عبر Google AdSense. الإعلان لا يمثل توصية من مسار السيارات ولا يمنح المعلن تأثيرًا على صياغة الأدلة. أي رعاية مباشرة أو علاقة تجارية مستقبلية ستُذكر بوضوح داخل الصفحة.</p><h2>الصور</h2><p>نستخدم صورًا مرخصة أو أصولًا نملك حق استخدامها، ونختار صورة مرتبطة بالموضوع. الصورة للتوضيح ولا تثبت حالة فنية بعينها.</p><div class="editor-note"><strong>آخر مراجعة لهذه السياسة</strong><p>18 يونيو 2026</p></div></main>${footer()}</body></html>`;
 
 await writeClean(path.join(root, "index.html"), home);
 await writeClean(path.join(root, "categories.html"), categories);
@@ -517,7 +559,7 @@ for (const filename of await readdir(path.join(root, "articles"))) {
 }
 
 const sitemapUrls = [
-  "", "about.html", "editorial-policy.html", "categories.html", "site-map.html", "contact.html", "privacy.html", "terms.html", "disclaimer.html",
+  "", "about.html", "editorial-policy.html", "categories.html",
   ...articles.map((article) => `articles/${article.slug}.html`)
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => `  <url><loc>https://carpathguide.github.io/${url}</loc><lastmod>2026-07-07</lastmod></url>`).join("\n")}\n</urlset>\n`;
@@ -529,6 +571,10 @@ for (const filename of ["privacy.html", "terms.html", "disclaimer.html", "contac
   if (!/rel="canonical"/.test(html)) {
     html = html.replace(/(<meta\s+name="description"[\s\S]*?\/>)/i, `$1\n    <link rel="canonical" href="https://carpathguide.github.io/${filename}" />`);
   }
+  if (!/name="robots"/.test(html)) {
+    html = html.replace(/(<meta\s+name="description"[\s\S]*?\/>)/i, `$1\n    <meta name="robots" content="noindex, follow" />`);
+  }
+  html = html.replace(/\s*<script\s+async[\s\S]*?googlesyndication[\s\S]*?<\/script>/i, "");
   html = html.replace(/<a href="about\.html">من نحن<\/a>(?!\s*<a href="editorial-policy\.html")/, `<a href="about.html">من نحن</a>\n        <a href="editorial-policy.html">سياستنا التحريرية</a>`);
   await writeClean(file, html);
 }
