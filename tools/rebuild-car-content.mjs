@@ -82,10 +82,27 @@ const articles = [
     description: "جدول عملي لصيانة السيارة حسب الوقت والمسافة، مع فحوص أسبوعية وشهرية ونصائح تناسب الحرارة والغبار والاستخدام اليومي.",
     image: "car-maintenance-tools.jpg",
     alt: "عدة صيانة سيارة داخل ورشة",
-    reading: "10 دقائق",
+    reading: "11 دقيقة",
     takeaway: ["دليل المالك هو المرجع الأول لفترات الصيانة.", "افحص السوائل والإطارات بين مواعيد الورشة.", "الحرارة والغبار والزحام قد تتطلب متابعة أقرب.", "احتفظ بسجل وفواتير كل خدمة."],
     content: `
       <p>الصيانة الدورية ليست قائمة ثابتة تناسب كل السيارات. نوع المحرك، عمر السيارة، المسافة، الزحام، الحرارة والغبار كلها تغير الاحتياج. الجدول التالي نقطة تنظيم عملية، لكن المواصفات والفترات المكتوبة في دليل سيارتك تتقدم عليه دائمًا.</p>
+      <section class="calculator" data-maintenance-calculator aria-labelledby="maintenance-calculator-title">
+        <div class="calculator-heading">
+          <p class="eyebrow">أداة تنظيم</p>
+          <h2 id="maintenance-calculator-title">قدّر موعد الخدمة القادمة</h2>
+          <p>استخدم الفترة المكتوبة في دليل المالك أو سجل الوكيل. النتيجة تذكير تقريبي وليست جدول صيانة بديلًا.</p>
+        </div>
+        <form>
+          <div class="calculator-grid">
+            <label>عداد السيارة الآن (كم)<input name="current-km" type="number" min="0" step="100" value="80000" required /></label>
+            <label>عداد آخر خدمة (كم)<input name="last-service-km" type="number" min="0" step="100" value="75000" required /></label>
+            <label>فترة الخدمة في الدليل (كم)<input name="service-interval-km" type="number" min="500" step="500" value="10000" required /></label>
+            <label>قيادتك الشهرية تقريبًا (كم)<input name="monthly-km" type="number" min="100" step="100" value="1500" required /></label>
+          </div>
+          <button type="submit">احسب الموعد التقريبي</button>
+        </form>
+        <output class="calculator-result" aria-live="polite">أدخل أرقام سيارتك ثم اضغط «احسب الموعد التقريبي».</output>
+      </section>
       <h2>فحص سريع كل أسبوع أو قبل السفر</h2>
       <ul class="practical-list"><li>انظر أسفل السيارة بحثًا عن تسريب جديد.</li><li>راقب ضغط الإطارات وهي باردة والحالة البصرية للجوانب.</li><li>تأكد من عمل الأنوار والمساحات.</li><li>لاحظ أي صوت أو رائحة أو لمبة تحذير جديدة.</li></ul>
       <h2>الجدول العملي</h2>
@@ -431,6 +448,8 @@ function footer(prefix = "") {
 }
 
 function articlePage(article) {
+  const dateModified = article.slug === "maintenance-schedule" ? "2026-08-23" : "2026-07-07";
+  const dateModifiedLabel = article.slug === "maintenance-schedule" ? "23 أغسطس 2026" : "7 يوليو 2026";
   const faq = article.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("\n");
   const related = article.related.map((slug) => {
     const item = bySlug.get(slug);
@@ -444,7 +463,7 @@ function articlePage(article) {
     description: article.description,
     image: `https://carpathguide.github.io/assets/${article.image}`,
     datePublished: "2026-05-25",
-    dateModified: "2026-07-07",
+    dateModified,
     inLanguage: "ar",
     author: { "@type": "Person", name: "محمد", url: "https://carpathguide.github.io/about.html" },
     publisher: { "@type": "Organization", name: "مسار السيارات", url: "https://carpathguide.github.io/" },
@@ -469,7 +488,7 @@ ${adsense}
       <section class="page-hero article-hero"><img src="../assets/${article.image}" alt="${article.alt}" /><div class="hero-shade"></div><div class="page-title"><p class="eyebrow">${article.category}</p><h1>${article.title}</h1></div></section>
       <article class="article-body">
         <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="../index.html">الرئيسية</a><span>›</span><a href="../categories.html">الأدلة</a><span>›</span><span>${article.category}</span></nav>
-        <p class="article-meta">نُشر في <time datetime="2026-05-25">25 مايو 2026</time> · حُدث في <time datetime="2026-07-07">7 يوليو 2026</time> · ${article.reading}</p>
+        <p class="article-meta">نُشر في <time datetime="2026-05-25">25 مايو 2026</time> · حُدث في <time datetime="${dateModified}">${dateModifiedLabel}</time> · ${article.reading}</p>
         <p class="article-byline">إعداد: <a href="../about.html" rel="author">محمد، محرر مسار السيارات</a></p>
         <aside class="key-points"><h2>الخلاصة قبل أن تبدأ</h2><ul>${article.takeaway.map((point) => `<li>${point}</li>`).join("")}</ul></aside>
         ${article.content}
@@ -562,8 +581,15 @@ const sitemapUrls = [
   "", "about.html", "editorial-policy.html", "categories.html",
   ...articles.map((article) => `articles/${article.slug}.html`)
 ];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => `  <url><loc>https://carpathguide.github.io/${url}</loc><lastmod>2026-07-07</lastmod></url>`).join("\n")}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => {
+  const lastModified = url === "articles/maintenance-schedule.html" ? "2026-08-23" : "2026-07-07";
+  return `  <url><loc>https://carpathguide.github.io/${url}</loc><lastmod>${lastModified}</lastmod></url>`;
+}).join("\n")}\n</urlset>\n`;
 await writeClean(path.join(root, "sitemap.xml"), sitemap);
+await writeClean(
+  path.join(root, "robots.txt"),
+  "User-agent: *\nAllow: /\nAllow: /ads.txt\n\nSitemap: https://carpathguide.github.io/sitemap.xml"
+);
 
 for (const filename of ["privacy.html", "terms.html", "disclaimer.html", "contact.html"]) {
   const file = path.join(root, filename);

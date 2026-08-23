@@ -32,6 +32,7 @@ const htmlFiles = files.filter((file) => file.endsWith(".html"));
 const failures = [];
 const indexablePages = new Set();
 const noindexPages = new Set();
+const calculators = new Set();
 let indexableArticles = 0;
 
 for (const file of htmlFiles) {
@@ -40,6 +41,10 @@ for (const file of htmlFiles) {
   const noindex = /name="robots"[^>]+noindex/i.test(html);
   const hasAdsense = /googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html);
   const isArticle = relative.startsWith("articles/");
+
+  for (const match of html.matchAll(/data-(fuel|car-budget|maintenance)-calculator/g)) {
+    calculators.add(match[1]);
+  }
 
   if (noindex) noindexPages.add(relative);
   else indexablePages.add(relative);
@@ -95,6 +100,12 @@ if (indexableArticles !== 12) {
   failures.push(`عدد الأدلة المفهرسة ${indexableArticles} بدلًا من 12`);
 }
 
+for (const expectedCalculator of ["fuel", "car-budget", "maintenance"]) {
+  if (!calculators.has(expectedCalculator)) {
+    failures.push(`الأداة التفاعلية مفقودة: ${expectedCalculator}`);
+  }
+}
+
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
 const sitemapPages = new Set();
 for (const match of sitemap.matchAll(/<loc>https:\/\/carpathguide\.github\.io\/([^<]*)<\/loc>/g)) {
@@ -125,11 +136,16 @@ if (!sitemap.includes(baseUrl)) {
   failures.push("sitemap.xml: نطاق الموقع غير موجود");
 }
 
+const robotsTxt = await readFile(path.join(root, "robots.txt"), "utf8");
+if (!robotsTxt.includes("Allow: /ads.txt") || !robotsTxt.includes(`${baseUrl}sitemap.xml`)) {
+  failures.push("robots.txt: السماح لملف ads.txt أو رابط الخريطة مفقود");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exitCode = 1;
 } else {
   console.log(
-    `Audit passed: ${htmlFiles.length} HTML files, ${indexableArticles} indexable guides, focused sitemap, ads only on editorial pages, and no broken local links.`
+    `Audit passed: ${htmlFiles.length} HTML files, ${indexableArticles} indexable guides, ${calculators.size} interactive tools, focused sitemap, ads only on editorial pages, and no broken local links.`
   );
 }

@@ -90,3 +90,60 @@ if (carBudgetCalculator) {
     `;
   });
 }
+
+const maintenanceCalculator = document.querySelector("[data-maintenance-calculator]");
+
+if (maintenanceCalculator) {
+  const form = maintenanceCalculator.querySelector("form");
+  const result = maintenanceCalculator.querySelector(".calculator-result");
+  const dateFormatter = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+    month: "long",
+    year: "numeric",
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const currentKm = readNonNegative(form, "current-km");
+    const lastServiceKm = readNonNegative(form, "last-service-km");
+    const intervalKm = readNonNegative(form, "service-interval-km");
+    const monthlyKm = readNonNegative(form, "monthly-km");
+
+    if (
+      currentKm === null ||
+      lastServiceKm === null ||
+      !intervalKm ||
+      !monthlyKm ||
+      currentKm < lastServiceKm
+    ) {
+      result.textContent =
+        "تأكد أن العداد الحالي لا يقل عن عداد آخر خدمة، وأن الفترة والقيادة الشهرية أكبر من صفر.";
+      result.classList.add("is-error");
+      return;
+    }
+
+    const nextServiceKm = lastServiceKm + intervalKm;
+    const remainingKm = nextServiceKm - currentKm;
+    result.classList.remove("is-error");
+
+    if (remainingKm <= 0) {
+      result.innerHTML = `
+        <strong>تجاوزت الموعد النظري بنحو ${numberFormatter.format(Math.abs(remainingKm))} كم</strong>
+        <span>كان الموعد التقريبي عند عداد ${numberFormatter.format(nextServiceKm)} كم.</span>
+        <span>راجع سجل الصيانة ودليل المالك قبل تنفيذ أي خدمة.</span>
+      `;
+      return;
+    }
+
+    const monthsRemaining = remainingKm / monthlyKm;
+    const estimatedDate = new Date();
+    estimatedDate.setMonth(estimatedDate.getMonth() + Math.max(1, Math.ceil(monthsRemaining)));
+
+    result.innerHTML = `
+      <strong>يتبقى نحو ${numberFormatter.format(remainingKm)} كم</strong>
+      <span>العداد النظري للخدمة القادمة: ${numberFormatter.format(nextServiceKm)} كم.</span>
+      <span>حسب قيادتك الحالية: قرابة ${numberFormatter.format(monthsRemaining)} شهر، أي ${dateFormatter.format(estimatedDate)} تقريبًا.</span>
+      <span>استخدم الأقرب بين المسافة والزمن المحددين في دليل المالك.</span>
+    `;
+  });
+}
